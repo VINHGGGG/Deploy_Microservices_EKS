@@ -1,0 +1,16 @@
+# AWS & Secrets
+.env
+*.pem
+*.key
+.aws/
+credentials
+
+# Dependencies & Build
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
