@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mongo:7
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.5"]
+    volumes:
+      - mongo-data:/data/db
+
+  api-service:
+    build: ./app/api
+    environment:
+      - NODE_ENV=production
+      - PORT=5001
+      - MONGO_URI=mongodb://db:27017/notes_db
+    depends_on:
+      - db
+
+  frontend:
+    build: ./app/frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-service
+
+volumes:
+  mongo-data:
