@@ -11,3 +11,5 @@
 - `iac/`: Cấu hình `eksctl` / hạ tầng
 - `docs/`: Sơ đồ kiến trúc và tài liệu báo cáo / teardown
 - `screenshots/`: Ảnh chụp bằng chứng Console & CLI theo từng tuần
+
+![Sơ đồ kiến trúc Amazon EKS](./docs/architecture-diagram.png)
