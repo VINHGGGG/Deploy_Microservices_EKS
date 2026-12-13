@@ -9,7 +9,7 @@
 
 ---
 
-## Tổng hợp thời gian thực hiện – Week 1 (10/12/2026 – 11/12/2026)
+## Tổng hợp thời gian thực hiện – Week 1 (10/12/2026 – 14/12/2026)
 
 | Thành viên | Mục tiêu tối thiểu | Tổng giờ thực tế | Trạng thái |
 | :--- | :---: | :---: | :---: |
@@ -28,8 +28,8 @@
 | 10/12/2026 | Nguyễn Duy Thanh | Thiết kế kiến trúc mạng VPC & phác thảo luồng kết nối hệ thống | Thiết kế dải mạng CIDR `10.0.0.0/16` trên 2 AZ (`us-east-1a`, `us-east-1b`), lựa chọn mô hình 2 Public Subnets (bật Auto-assign Public IP) thay cho NAT Gateway để tối ưu chi phí Lab. | 2.0 | **Có (Gemini):** Tham khảo giải pháp tối ưu chi phí mạng VPC cho Amazon EKS trên môi trường Learner Lab. |
 | 11/12/2026 | Lý Quang Vinh | Dockerize ứng dụng MERN & kiểm thử 3 Microservices ở local | Tái cấu trúc `server.js` (bổ sung `/api/health`, loại bỏ phụ thuộc Redis ngoài), viết `Dockerfile` (multi-stage cho Vite/Nginx và Node.js), `nginx.conf` và `docker-compose.yml`. Chạy test CRUD thành công và chụp bằng chứng local. | 3.0 | **Có (Gemini):** Tham khảo cấu hình `nginx.conf` reverse proxy `/api/` sang `api-service:5001` và tối ưu `Dockerfile` multi-stage. |
 | 11/12/2026 | Lý Quang Vinh | Tạo Amazon ECR Repositories & Đẩy Docker Images lên AWS | Tạo 2 kho chứa ECR (`thinkboard-frontend` gắn tag `Owner=Lý Quang Vinh`, `thinkboard-api` gắn tag `Owner=Thanh`). Build và đẩy thành công 2 image phiên bản `v1.0` lên ECR (`058264217690.dkr.ecr.us-east-1.amazonaws.com`), chụp ảnh bằng chứng Console/CLI. | 2.0 | **Có (Gemini):** Tham khảo cú pháp lệnh `aws ecr get-login-password` và gắn tag khi tạo repository. |
-| 11/12/2026 | Nguyễn Duy Thanh | Dựng hạ tầng mạng VPC, Subnets, IGW & gắn Tag chuẩn EKS bằng CLI | Sử dụng AWS CLI tạo VPC (`eks-microservices-vpc`, bật DNS hostnames), 2 Public Subnets (`10.0.1.0/24`, `10.0.2.0/24`), Internet Gateway, Public Route Table (`0.0.0.0/0 -> IGW`) và gắn đầy đủ tag `Project=EKS-Microservices`, `Owner=Thanh`, `kubernetes.io/role/elb=1`. | 2.0 | **Có (Gemini):** Tham khảo bộ lệnh `aws ec2` CLI và các tag kỹ thuật bắt buộc (`kubernetes.io/role/elb=1`) để EKS tự nhận diện Load Balancer. |
-| 11/12/2026 | Nguyễn Duy Thanh | Vẽ sơ đồ kiến trúc (draw.io), tổng hợp Evidence & chốt sổ Week 1 | Vẽ hoàn chỉnh sơ đồ kiến trúc tổng thể (`.drawio` và `.png`) lưu vào `docs/`. Kiểm tra ảnh chụp bằng chứng trong `screenshots/week1/` (rõ Account ID, Region, ngày giờ), xác nhận chi phí Week 1 = $0.00 và hoàn thiện `worklog.md`. | 2.5 | **Có (Gemini):** Tham khảo danh sách thông số cần hiển thị trên sơ đồ kiến trúc và chuẩn hóa mẫu bảng `worklog.md`. |
+| 13/12/2026 | Nguyễn Duy Thanh | Vẽ sơ đồ kiến trúc (draw.io), tổng hợp Evidence & chốt sổ Week 1 | Vẽ hoàn chỉnh sơ đồ kiến trúc tổng thể (`.drawio` và `.png`) lưu vào `docs/`. Kiểm tra ảnh chụp bằng chứng trong `screenshots/week1/` (rõ Account ID, Region, ngày giờ), xác nhận chi phí Week 1 = $0.00. | 2.5 | **Có (Gemini):** Tham khảo danh sách thông số cần hiển thị trên sơ đồ kiến trúc. |
+| 14/12/2026 | Nguyễn Duy Thanh | Dựng hạ tầng mạng VPC, Subnets, IGW & gắn Tag chuẩn EKS bằng CLI | Sử dụng AWS CLI tạo VPC (`eks-microservices-vpc`, bật DNS hostnames), 2 Public Subnets (`10.0.1.0/24`, `10.0.2.0/24`), Internet Gateway, Public Route Table (`0.0.0.0/0 -> IGW`) và gắn đầy đủ tag `Project=EKS-Microservices`, `Owner=Thanh`, `kubernetes.io/role/elb=1`. | 2.0 | **Có (Gemini):** Tham khảo bộ lệnh `aws ec2` CLI và các tag kỹ thuật bắt buộc (`kubernetes.io/role/elb=1`) để EKS tự nhận diện Load Balancer. |
 
 ---
 
