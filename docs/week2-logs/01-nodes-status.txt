@@ -1,0 +1,3 @@
+NAME                         STATUS   ROLES    AGE   VERSION               INTERNAL-IP   EXTERNAL-IP    OS-IMAGE                        KERNEL-VERSION                            CONTAINER-RUNTIME            ZONE
+ip-10-0-1-130.ec2.internal   Ready    <none>   38m   v1.37.3-eks-609cc31   10.0.1.130    3.83.65.119    Amazon Linux 2023.12.20261215   6.18.65-133.195.amzn2023.x86_64 (amd64)   containerd://2.3.7+unknown   us-east-1a
+ip-10-0-2-168.ec2.internal   Ready    <none>   38m   v1.37.3-eks-609cc31   10.0.2.168    54.144.70.29   Amazon Linux 2023.12.20261215   6.18.65-133.195.amzn2023.x86_64 (amd64)   containerd://2.3.7+unknown   us-east-1b
