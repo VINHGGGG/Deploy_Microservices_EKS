@@ -1,0 +1,24 @@
+NAME                               READY   STATUS    RESTARTS   AGE     IP           NODE                         NOMINATED NODE   READINESS GATES
+pod/api-service-7ddc859df8-2pnws   1/1     Running   0          11m     10.0.2.147   ip-10-0-2-168.ec2.internal   <none>           <none>
+pod/api-service-7ddc859df8-fdjlj   1/1     Running   0          11m     10.0.1.6     ip-10-0-1-130.ec2.internal   <none>           <none>
+pod/db-57c9ff575f-mz2wt            1/1     Running   0          4m43s   10.0.1.91    ip-10-0-1-130.ec2.internal   <none>           <none>
+pod/frontend-7f8b9c7458-k5k6v      1/1     Running   0          71s     10.0.2.98    ip-10-0-2-168.ec2.internal   <none>           <none>
+pod/frontend-7f8b9c7458-zfz4f      1/1     Running   0          11m     10.0.1.231   ip-10-0-1-130.ec2.internal   <none>           <none>
+
+NAME                       TYPE           CLUSTER-IP       EXTERNAL-IP                                                               PORT(S)        AGE   SELECTOR
+service/api-service        ClusterIP      172.20.252.245   <none>                                                                    5001/TCP       11m   app=api-service
+service/db-service         ClusterIP      172.20.209.159   <none>                                                                    27017/TCP      12m   app=db
+service/frontend-service   LoadBalancer   172.20.72.248    a7084cc2ffe6c48dba49c729d576f699-1613333101.us-east-1.elb.amazonaws.com   80:30979/TCP   11m   app=frontend
+
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS    IMAGES                                                                  SELECTOR
+deployment.apps/api-service   2/2     2            2           11m   api-service   058264217690.dkr.ecr.us-east-1.amazonaws.com/thinkboard-api:v1.0        app=api-service
+deployment.apps/db            1/1     1            1           12m   mongodb       mongo:7                                                                 app=db
+deployment.apps/frontend      2/2     2            2           11m   frontend      058264217690.dkr.ecr.us-east-1.amazonaws.com/thinkboard-frontend:v1.0   app=frontend
+
+NAME                                     DESIRED   CURRENT   READY   AGE   CONTAINERS    IMAGES                                                                  SELECTOR
+replicaset.apps/api-service-7ddc859df8   2         2         2       11m   api-service   058264217690.dkr.ecr.us-east-1.amazonaws.com/thinkboard-api:v1.0        app=api-service,pod-template-hash=7ddc859df8
+replicaset.apps/db-57c9ff575f            1         1         1       12m   mongodb       mongo:7                                                                 app=db,pod-template-hash=57c9ff575f
+replicaset.apps/frontend-7f8b9c7458      2         2         2       11m   frontend      058264217690.dkr.ecr.us-east-1.amazonaws.com/thinkboard-frontend:v1.0   app=frontend,pod-template-hash=7f8b9c7458
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/mongo-pvc   Bound    pvc-8df9c736-ca4e-4938-a841-59e2d2344b81   10Gi       RWO            ebs-gp3        <unset>                 12m   Filesystem
