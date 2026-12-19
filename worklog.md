@@ -36,3 +36,16 @@
 ## Cam kết minh bạch sử dụng AI & Kiểm soát chi phí (Week 1)
 1. **Minh bạch AI (AI-Assisted Declaration):** Các công cụ AI (Gemini) chỉ được sử dụng để tham khảo cú pháp CLI, mẫu cấu hình `Dockerfile`/`nginx.conf` và rà soát lỗi. Toàn bộ hạ tầng AWS (VPC, Subnets, IGW, Route Table, ECR) và container đều được hai thành viên trực tiếp triển khai, kiểm thử thực tế trên AWS Learner Lab và nắm rõ nguyên lý hoạt động để sẵn sàng giải trình khi vấn đáp.
 2. **Kiểm soát chi phí:** Trong Week 1, nhóm chỉ khởi tạo các tài nguyên nền không phát sinh phí theo giờ (VPC, Subnets, IGW, Route Table, ECR). Cụm EKS Cluster và Managed Node Group sẽ chỉ được khởi tạo ở Week 2 trong thời gian thực hành và xóa ngay sau mỗi phiên làm việc.
+
+## Week 2 (12/12/2026 – 19/12/2026) — Core EKS Implementation & Component Testing
+
+| Thành viên | Ngày | Hạng mục công việc | Số giờ | AI-assisted | Minh chứng / Commit |
+| :--- | :---: | :--- | :---: | :--- | :--- |
+| Lý Quang Vinh (22110267) | 15–17/12 | Thiết kế và viết trọn bộ 6 tệp Kubernetes Manifests (`k8s-manifests/00..05`): Namespace `thinkboard`, ConfigMap, Secret, StorageClass `ebs-gp3`, PVC `mongo-pvc` (10Gi), Deployment/Service cho `db`, `api-service` (liveness/readiness probe `/api/health`, podAntiAffinity) và `frontend` (AWS LoadBalancer). | 3.5 | Có (tham khảo mẫu manifest YAML & probe trên Gemini) | `d715b05` |
+| Nguyễn Duy Thanh (22110227) | 16–18/12 | Viết bộ kịch bản tự động hóa AWS CLI (`scripts/01-create-eks.sh`, `scripts/02-cleanup-eks.sh`) kế thừa 2 Public Subnets Tuần 1; xử lý giới hạn `iam:PassRole` của Learner Lab bằng `LabRole`. | 3.5 | Có (tham khảo cú pháp AWS CLI EKS & kịch bản dọn dẹp) | `4a095e2`, `808f73c` |
+| Nguyễn Duy Thanh (22110227) | 19/12 | Khởi tạo Amazon EKS Control Plane (`eks-microservices-cluster`), Managed Node Group (`2 × t3.medium`, AL2023, Multi-AZ `us-east-1a/1b`) và cài đặt add-on `aws-ebs-csi-driver`. | 3.0 | Không (trực tiếp thực thi & xử lý trên AWS Learner Lab) | `f86f3d7`, `screenshots/week2/` |
+| Lý Quang Vinh (22110267) | 19/12 | Cập nhật cấu trúc thư mục repo và thư mục scripts; phối hợp chẩn đoán và khắc phục lỗi `ebs-csi-controller` HTTP 500 (IMDSv2 401 trên AL2023) bằng cách nâng `HttpPutResponseHopLimit = 2`; triển khai 3 microservices lên EKS và thực hiện 4 bài kiểm thử thành phần (ELB + `/api/health` + CRUD, MongoDB EBS Persistence, Manual Scaling 2→3→2, Self-healing). | 3.5 | Có (hỗ trợ phân tích log lỗi IMDSv2 trên AL2023) | `d0ea4da`, `5264dbe`, `f86f3d7` |
+| Nguyễn Duy Thanh (22110227) | 19/12 | Phối hợp kiểm thử self-healing, chạy script `02-cleanup-eks.sh` xóa sạch ELB, PVC/EBS, Managed Node Group và EKS Cluster; xác minh trên AWS Console không còn tài nguyên tính phí. | 2.5 | Không | `screenshots/week2/10-cleanup-verified.png` |
+| Lý Quang Vinh (22110267) | 19/12 | Tổng hợp nhật ký kiểm thử, ảnh minh chứng, cập nhật `worklog.md`, `README.md` và hoàn thiện Báo cáo tiến độ Tuần 2. | 2.0 | Có (hỗ trợ rà soát bố cục báo cáo) | Commit chốt tài liệu Tuần 2 |
+
+**Tổng thời lượng Tuần 2:** Lý Quang Vinh: **9.0 giờ** | Nguyễn Duy Thanh: **9.0 giờ** (đạt yêu cầu ≥ 8.0 giờ/SV).
