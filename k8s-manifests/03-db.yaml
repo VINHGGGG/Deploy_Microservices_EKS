@@ -38,6 +38,10 @@ spec:
       labels:
         app: db
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       nodeSelector:
         topology.kubernetes.io/zone: us-east-1a
       containers:
@@ -46,6 +50,8 @@ spec:
           args: ["--wiredTigerCacheSizeGB", "0.5"]
           ports:
             - containerPort: 27017
+          securityContext:
+            allowPrivilegeEscalation: false
           resources:
             requests:
               cpu: "200m"

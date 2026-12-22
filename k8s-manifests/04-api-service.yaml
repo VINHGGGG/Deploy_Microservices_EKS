@@ -13,6 +13,10 @@ spec:
       labels:
         app: api-service
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       affinity:
         podAntiAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
@@ -33,12 +37,16 @@ spec:
                 name: api-config
             - secretRef:
                 name: db-secret
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           resources:
             requests:
               cpu: "100m"
               memory: "128Mi"
             limits:
-              cpu: "300m"
+              cpu: "250m"
               memory: "384Mi"
           readinessProbe:
             httpGet:

@@ -1,18 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: frontend
+  name: api-service
   namespace: thinkboard
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: frontend
+      app: api-service
   template:
     metadata:
       labels:
-        app: frontend
+        app: api-service
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       affinity:
         podAntiAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
@@ -20,37 +24,52 @@ spec:
               podAffinityTerm:
                 labelSelector:
                   matchLabels:
-                    app: frontend
+                    app: api-service
                 topologyKey: kubernetes.io/hostname
       containers:
-        - name: frontend
-          image: 058264217690.dkr.ecr.us-east-1.amazonaws.com/thinkboard-frontend:v1.0
+        - name: api-service
+          image: 058264217690.dkr.ecr.us-east-1.amazonaws.com/thinkboard-api:v1.0
           imagePullPolicy: Always
           ports:
-            - containerPort: 80
+            - containerPort: 5001
+          envFrom:
+            - configMapRef:
+                name: api-config
+            - secretRef:
+                name: db-secret
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           resources:
             requests:
-              cpu: "50m"
-              memory: "64Mi"
+              cpu: "100m"
+              memory: "128Mi"
             limits:
-              cpu: "200m"
-              memory: "256Mi"
+              cpu: "250m"
+              memory: "384Mi"
           readinessProbe:
             httpGet:
-              path: /
-              port: 80
-            initialDelaySeconds: 5
+              path: /api/health
+              port: 5001
+            initialDelaySeconds: 10
             periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 5001
+            initialDelaySeconds: 20
+            periodSeconds: 15
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: frontend-service
+  name: api-service
   namespace: thinkboard
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
-    app: frontend
+    app: api-service
   ports:
-    - port: 80
-      targetPort: 80
+    - port: 5001
+      targetPort: 5001
