@@ -49,6 +49,27 @@ aws eks create-nodegroup \
   --scaling-config minSize=2,maxSize=3,desiredSize=2 \
   --tags Project=EKS-Microservices,Owner=Thanh
 
+echo "=== Auto-fixing IMDSv2 HopLimit=2 for Worker Nodes ==="
+INSTANCE_IDS="$(aws ec2 describe-instances \
+  --region "$REGION" \
+  --filters "Name=tag:eks:cluster-name,Values=${CLUSTER_NAME}" "Name=instance-state-name,Values=running" \
+  --query "Reservations[].Instances[].InstanceId" \
+  --output text)"
+
+if [ -n "$INSTANCE_IDS" ]; then
+  for id in $INSTANCE_IDS; do
+    echo "Setting HttpPutResponseHopLimit=2 on ${id}..."
+    aws ec2 modify-instance-metadata-options \
+      --region "$REGION" \
+      --instance-id "$id" \
+      --http-put-response-hop-limit 2 \
+      --http-endpoint enabled >/dev/null
+  done
+  echo "Done updating IMDSv2 HopLimit=2."
+else
+  echo "WARN: No running worker instances found for cluster ${CLUSTER_NAME}."
+fi
+
 aws eks wait nodegroup-active --region "$REGION" \
   --cluster-name "$CLUSTER_NAME" --nodegroup-name "$NODEGROUP_NAME"
 echo "Managed Node Group da ACTIVE!"

@@ -1,0 +1,81 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "EKS Cluster - Node CPU & Memory Utilization (%)",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 60,
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [ "ContainerInsights", "node_cpu_utilization", "ClusterName", "eks-microservices-cluster", { "label": "Node CPU (%)" } ],
+          [ ".", "node_memory_utilization", ".", ".", { "label": "Node Memory (%)" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "ThinkBoard Namespace - Pod CPU & Memory Utilization (%)",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 60,
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [ "ContainerInsights", "pod_cpu_utilization", "ClusterName", "eks-microservices-cluster", "Namespace", "thinkboard", { "label": "Pod CPU (%)" } ],
+          [ ".", "pod_memory_utilization", ".", ".", ".", ".", { "label": "Pod Memory (%)" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Cluster Nodes & Running Pods (thinkboard)",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 60,
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [ "ContainerInsights", "cluster_node_count", "ClusterName", "eks-microservices-cluster", { "label": "Node Count" } ],
+          [ ".", "namespace_number_of_running_pods", "ClusterName", "eks-microservices-cluster", "Namespace", "thinkboard", { "label": "Running Pods (thinkboard)" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Network Traffic (Bytes/sec)",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 60,
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [ "ContainerInsights", "node_network_total_bytes", "ClusterName", "eks-microservices-cluster", { "label": "Node Network Total" } ],
+          [ ".", "pod_network_rx_bytes", "ClusterName", "eks-microservices-cluster", "Namespace", "thinkboard", { "label": "Pod RX (thinkboard)" } ],
+          [ ".", "pod_network_tx_bytes", "ClusterName", "eks-microservices-cluster", "Namespace", "thinkboard", { "label": "Pod TX (thinkboard)" } ]
+        ]
+      }
+    }
+  ]
+}

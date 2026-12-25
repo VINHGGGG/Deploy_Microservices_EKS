@@ -22,6 +22,31 @@ aws eks wait nodegroup-deleted --region "$REGION" \
   --cluster-name "$CLUSTER_NAME" --nodegroup-name "$NODEGROUP_NAME"
 echo "Da xoa xong Managed Node Group."
 
+
+echo "=== Cleaning up CloudWatch Alarm, Dashboard & Observability Add-on ==="
+aws cloudwatch delete-alarms \
+  --alarm-names "${ALARM_NAME:-thinkboard-node-high-cpu}" \
+  --region "$REGION" || true
+aws cloudwatch delete-dashboards \
+  --dashboard-names "${DASHBOARD_NAME:-thinkboard-eks-dashboard}" \
+  --region "$REGION" || true
+aws eks delete-addon \
+  --cluster-name "$CLUSTER_NAME" \
+  --addon-name amazon-cloudwatch-observability \
+  --region "$REGION" || true
+
+echo "=== Cleaning up CloudWatch Alarm, Dashboard & Observability Add-on ==="
+aws cloudwatch delete-alarms \
+  --alarm-names "${ALARM_NAME:-thinkboard-node-high-cpu}" \
+  --region "$REGION" || true
+aws cloudwatch delete-dashboards \
+  --dashboard-names "${DASHBOARD_NAME:-thinkboard-eks-dashboard}" \
+  --region "$REGION" || true
+aws eks delete-addon \
+  --cluster-name "$CLUSTER_NAME" \
+  --addon-name amazon-cloudwatch-observability \
+  --region "$REGION" || true
+
 echo "[3/4] Dang xoa Amazon EKS Cluster..."
 aws eks delete-cluster --region "$REGION" --name "$CLUSTER_NAME"
 aws eks wait cluster-deleted --region "$REGION" --name "$CLUSTER_NAME"
