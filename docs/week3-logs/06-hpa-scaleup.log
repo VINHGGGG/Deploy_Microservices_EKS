@@ -1,0 +1,26 @@
+Sat Dec 26 20:30:46 SEAST 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+ip-10-0-1-4.ec2.internal    847m         43%      1473Mi          44%         
+ip-10-0-2-43.ec2.internal   815m         42%      1306Mi          39%         
+NAME                           CPU(cores)   MEMORY(bytes)   
+api-service-5fb8c79bd8-2rkxf   221m         37Mi            
+api-service-5fb8c79bd8-7rkbj   232m         38Mi            
+api-service-5fb8c79bd8-8c8w6   231m         36Mi            
+api-service-5fb8c79bd8-nx6gg   220m         38Mi            
+api-service-5fb8c79bd8-q84qv   229m         36Mi            
+db-6d4d649cdd-vdz4w            6m           75Mi            
+frontend-7d48f85df7-ql6j9      1m           3Mi             
+frontend-7d48f85df7-xndps      1m           3Mi             
+NAME                                                  REFERENCE                TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api-service-hpa   Deployment/api-service   cpu: 226%/50%   2         5         5          39m
+horizontalpodautoscaler.autoscaling/frontend-hpa      Deployment/frontend      cpu: 2%/60%     2         4         2          39m
+
+NAME                               READY   STATUS    RESTARTS   AGE     IP           NODE                        NOMINATED NODE   READINESS GATES
+pod/api-service-5fb8c79bd8-2rkxf   1/1     Running   0          5m37s   10.0.2.89    ip-10-0-2-43.ec2.internal   <none>           <none>
+pod/api-service-5fb8c79bd8-7rkbj   1/1     Running   0          5m37s   10.0.1.216   ip-10-0-1-4.ec2.internal    <none>           <none>
+pod/api-service-5fb8c79bd8-8c8w6   1/1     Running   0          53m     10.0.1.68    ip-10-0-1-4.ec2.internal    <none>           <none>
+pod/api-service-5fb8c79bd8-nx6gg   1/1     Running   0          5m7s    10.0.2.250   ip-10-0-2-43.ec2.internal   <none>           <none>
+pod/api-service-5fb8c79bd8-q84qv   1/1     Running   0          53m     10.0.2.138   ip-10-0-2-43.ec2.internal   <none>           <none>
+pod/db-6d4d649cdd-vdz4w            1/1     Running   0          73m     10.0.1.181   ip-10-0-1-4.ec2.internal    <none>           <none>
+pod/frontend-7d48f85df7-ql6j9      1/1     Running   0          44m     10.0.2.164   ip-10-0-2-43.ec2.internal   <none>           <none>
+pod/frontend-7d48f85df7-xndps      1/1     Running   0          44m     10.0.1.167   ip-10-0-1-4.ec2.internal    <none>           <none>

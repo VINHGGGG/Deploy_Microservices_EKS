@@ -1,0 +1,167 @@
+[1/4] Xoa LoadBalancer Service va Namespace (giai phong ELB & EBS)...
+service "frontend-service" deleted from thinkboard namespace
+Doi 60 giay de AWS go bo hoan toan ELB...
+namespace "thinkboard" deleted
+[2/4] Dang xoa Managed Node Group...
+{
+    "nodegroup": {
+        "nodegroupName": "eks-microservices-ng",
+        "nodegroupArn": "arn:aws:eks:us-east-1:058264217690:nodegroup/eks-microservices-cluster/eks-microservices-ng/5ad15922-434e-b74d-ecc4-621ff849e9ac",
+        "clusterName": "eks-microservices-cluster",
+        "version": "1.37",
+        "releaseVersion": "1.37.4-20261220",
+        "createdAt": "2026-12-26T19:12:45.929000+07:00",
+        "modifiedAt": "2026-12-26T20:53:48.414000+07:00",
+        "status": "DELETING",
+        "capacityType": "ON_DEMAND",
+        "scalingConfig": {
+            "minSize": 2,
+            "maxSize": 3,
+            "desiredSize": 2
+        },
+        "instanceTypes": [
+            "t3.medium"
+        ],
+        "subnets": [
+            "subnet-0d10356eb3f3b412c",
+            "subnet-0ccc3c2cba6bc27e8"
+        ],
+        "amiType": "AL2023_x86_64_STANDARD",
+        "nodeRole": "arn:aws:iam::058264217690:role/LabRole",
+        "labels": {},
+        "resources": {
+            "autoScalingGroups": [
+                {
+                    "name": "eks-eks-microservices-ng-5ad15922-434e-b74d-ecc4-621ff849e9ac"
+                }
+            ]
+        },
+        "diskSize": 20,
+        "health": {
+            "issues": []
+        },
+        "updateConfig": {
+            "maxUnavailable": 1
+        },
+        "tags": {
+            "Project": "EKS-Microservices",
+            "Owner": "Thanh"
+        }
+    }
+}
+Da xoa xong Managed Node Group.
+=== Cleaning up CloudWatch Alarm, Dashboard & Observability Add-on ===
+{
+    "addon": {
+        "addonName": "amazon-cloudwatch-observability",
+        "clusterName": "eks-microservices-cluster",
+        "status": "DELETING",
+        "addonVersion": "v8.0.1-eksbuild.1",
+        "health": {
+            "issues": []
+        },
+        "addonArn": "arn:aws:eks:us-east-1:058264217690:addon/eks-microservices-cluster/amazon-cloudwatch-observability/a6d15933-338d-8870-18d8-e5500bfea308",
+        "createdAt": "2026-12-26T19:49:45.398000+07:00",
+        "modifiedAt": "2026-12-26T21:02:37.038000+07:00",
+        "tags": {},
+        "namespaceConfig": {
+            "namespace": "amazon-cloudwatch"
+        }
+    }
+}
+=== Cleaning up CloudWatch Alarm, Dashboard & Observability Add-on ===
+{
+    "addon": {
+        "addonName": "amazon-cloudwatch-observability",
+        "clusterName": "eks-microservices-cluster",
+        "status": "DELETING",
+        "addonVersion": "v8.0.1-eksbuild.1",
+        "health": {
+            "issues": []
+        },
+        "addonArn": "arn:aws:eks:us-east-1:058264217690:addon/eks-microservices-cluster/amazon-cloudwatch-observability/a6d15933-338d-8870-18d8-e5500bfea308",
+        "createdAt": "2026-12-26T19:49:45.398000+07:00",
+        "modifiedAt": "2026-12-26T21:02:45.548000+07:00",
+        "tags": {},
+        "namespaceConfig": {
+            "namespace": "amazon-cloudwatch"
+        }
+    }
+}
+[3/4] Dang xoa Amazon EKS Cluster...
+{
+    "cluster": {
+        "name": "eks-microservices-cluster",
+        "arn": "arn:aws:eks:us-east-1:058264217690:cluster/eks-microservices-cluster",
+        "createdAt": "2026-12-26T19:03:31.796000+07:00",
+        "version": "1.37",
+        "endpoint": "https://A5C1803DBD8BF935072E6C64691E4B63.gr7.us-east-1.eks.amazonaws.com",
+        "roleArn": "arn:aws:iam::058264217690:role/LabRole",
+        "resourcesVpcConfig": {
+            "subnetIds": [
+                "subnet-0d10356eb3f3b412c",
+                "subnet-0ccc3c2cba6bc27e8"
+            ],
+            "securityGroupIds": [],
+            "clusterSecurityGroupId": "sg-0a568737088da9102",
+            "vpcId": "vpc-064237473ae5a0ca6",
+            "endpointPublicAccess": true,
+            "endpointPrivateAccess": false,
+            "publicAccessCidrs": [
+                "0.0.0.0/0"
+            ],
+            "controlPlaneEgressMode": "AWS_MANAGED"
+        },
+        "kubernetesNetworkConfig": {
+            "serviceIpv4Cidr": "172.20.0.0/16",
+            "ipFamily": "ipv4",
+            "elasticLoadBalancing": {
+                "enabled": false
+            }
+        },
+        "logging": {
+            "clusterLogging": [
+                {
+                    "types": [
+                        "api",
+                        "audit",
+                        "authenticator",
+                        "controllerManager",
+                        "scheduler"
+                    ],
+                    "enabled": false
+                }
+            ]
+        },
+        "identity": {
+            "oidc": {
+                "issuer": "https://oidc.eks.us-east-1.amazonaws.com/id/A5C1803DBD8BF935072E6C64691E4B63"
+            }
+        },
+        "status": "DELETING",
+        "certificateAuthority": {
+            "data": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNakNDQWhxZ0F3SUJBZ0lSQVBZRUdWd2lGck5Kdlk0dTNJNzluTXd3RFFZSktvWklodmNOQVFFTEJRQXcKSnpFUU1BNEdBMVVFQ2hNSFFWZFRJRVZMVXpFVE1CRUdBMVVFQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeQpNall4TWpBek5ETmFGdzB6TVRFeU1qVXhNakF6TkROYU1DY3hFREFPQmdOVkJBb1RCMEZYVXlCRlMxTXhFekFSCkJnTlZCQU1UQ210MVltVnlibVYwWlhNd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUIKQVFEYUZCQ2F2SitIV3BxNHNSRG4rNTlLWSs5UWR0WnJQckJGTXRudjZTUG1FOVJraHNndHlyR0FKemZPZ3diYQpDVkYrU08ySFUzbXFnMVNOeUxINllURlBieG5QZ2RSS2FMaWRMaWxzZDVqcWtIcnJ5UzZBTGJvbUlpb2l1SS9YCmdFSk9UMWsxL2pvUmVhSXEvdThTNWs3T29RQ1FZNnV2YUJiakM1MUhUMFRUNFMwSzZweVExSWIvRXhqN1NmaU8KRFYxSWdMWWNaZjNMY0hYOEZNRU0xTXQ3ay9IQXdROEFWazVZcWdwZE9pVjlRUXJ5QUdhV1lWWndoOEZ2cjNxYQpnMis4aFM3L0ZzTHBCQk54MHdMc0JDVHk0ejZUdXFXS3MxdHhYK0FOcDNmamhldGdOL3lYWjNpTFVTbFJCUm5uCmpJMkpmaTU5WCtkS1cyU2FzeGl6Sm1WUkFnTUJBQUdqV1RCWE1BNEdBMVVkRHdFQi93UUVBd0lDcERBUEJnTlYKSFJNQkFmOEVCVEFEQVFIL01CMEdBMVVkRGdRV0JCVHRYbUx6MkxFSjI1dFloSTBwVkNxWDFtbFo0akFWQmdOVgpIUkVFRGpBTWdncHJkV0psY201bGRHVnpNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUI2OTNyYlBHNlF4Tnp2CjZpaTNWeEt3R2dKTWZBSFBaMk1sMTNxSkY0MjZ1YzRxdlNSU05JaCtxMUxMMXZaNXBvVlBQeWxjNUF5ZlpVdy8KZlhRVGlmQ05jNmtnL29sR2xKZlMzSG9pSWVpZHluY1dJSjdxU1k2Y05mZDhCQTBQbFk1Q0lJSE9Wc3dDanY5UgpDYml0Q09GTDdFTU5JRlRkNEtKVXlmelRMeEV3azBwTGlaNE95d0hWanhyTHVNU0VCem5XZ05WellTTWFjN3QwCkpwU0dkSDg1TldENFlLSmljQ0tGbXFtODNUSnM2cG1GbEgrVldDc0VOTEg1M1JCWDQ0YWM2OHMyMktOZmREeWQKbzVHajhuTmxGWU9zY0VHMERTeE8vYUpVUTluMzlwWVkydDc2TS9qQi9qN2J6RUV4dUV6QW1seXZyZ2xGT3h4cwpPNDB3RU15TAotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+            "active": {
+                "id": "6410c990-aceb-35a3-a662-ff7876f7e862",
+                "activatedBy": "EKS"
+            }
+        },
+        "platformVersion": "eks.11",
+        "tags": {
+            "Project": "EKS-Microservices",
+            "Owner": "Thanh"
+        },
+        "accessConfig": {
+            "authenticationMode": "CONFIG_MAP"
+        },
+        "upgradePolicy": {
+            "supportType": "EXTENDED"
+        },
+        "deletionProtection": false,
+        "controlPlaneScalingConfig": {
+            "tier": "standard"
+        }
+    }
+}
+Da xoa xong EKS Cluster!
+[4/4] Kiem tra nhanh xem con sot EC2 hay LoadBalancer nao khong...

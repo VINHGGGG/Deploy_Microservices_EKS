@@ -1,0 +1,10 @@
+NAME                                                  REFERENCE                TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api-service-hpa   Deployment/api-service   cpu: 2%/50%   2         5         2          58m
+horizontalpodautoscaler.autoscaling/frontend-hpa      Deployment/frontend      cpu: 2%/60%   2         4         2          58m
+
+NAME                               READY   STATUS    RESTARTS   AGE
+pod/api-service-5fb8c79bd8-8c8w6   1/1     Running   0          72m
+pod/api-service-5fb8c79bd8-q84qv   1/1     Running   0          72m
+pod/db-6d4d649cdd-vdz4w            1/1     Running   0          92m
+pod/frontend-7d48f85df7-ql6j9      1/1     Running   0          63m
+pod/frontend-7d48f85df7-xndps      1/1     Running   0          63m
