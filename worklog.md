@@ -50,7 +50,7 @@
 
 **Tổng thời lượng Tuần 2:** Lý Quang Vinh: **9.0 giờ** | Nguyễn Duy Thanh: **9.0 giờ** (đạt yêu cầu ≥ 8.0 giờ/SV).
 
-## Tuần 3 (22/12/2026 – 26/12/2026): Integration (HPA & Load Test), Security Hardening, CloudWatch Monitoring & CI/CD
+## Week 3 (22/12/2026 – 26/12/2026): Integration (HPA & Load Test), Security Hardening, CloudWatch Monitoring & CI/CD
 
 ### 1. Phân công & Thời gian thực hiện
 
