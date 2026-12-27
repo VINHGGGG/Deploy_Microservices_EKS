@@ -49,3 +49,32 @@
 | Lý Quang Vinh (22110267) | 19/12 | Tổng hợp nhật ký kiểm thử, ảnh minh chứng, cập nhật `worklog.md`, `README.md` và hoàn thiện Báo cáo tiến độ Tuần 2. | 2.0 | Có (hỗ trợ rà soát bố cục báo cáo) | Commit chốt tài liệu Tuần 2 |
 
 **Tổng thời lượng Tuần 2:** Lý Quang Vinh: **9.0 giờ** | Nguyễn Duy Thanh: **9.0 giờ** (đạt yêu cầu ≥ 8.0 giờ/SV).
+
+## Tuần 3 (22/12/2026 – 26/12/2026): Integration (HPA & Load Test), Security Hardening, CloudWatch Monitoring & CI/CD
+
+### 1. Phân công & Thời gian thực hiện
+
+| Thành viên | Nhiệm vụ chính (Offline & Online trên AWS Learner Lab) | Mã Commit tiêu biểu | Số giờ |
+| :--- | :--- | :--- | :---: |
+| **Lý Quang Vinh** (`22110267`) | • Thiết kế `06-hpa.yaml` (HPA v2 cho `api-service` & `frontend`)<br>• Gia cố `securityContext`, tinh chỉnh `requests/limits` cho `03..05-*.yaml` và bổ sung `07-resource-quota.yaml`<br>• Thiết lập GitHub Actions CI (`.github/workflows/ci-validate.yml` — Kubeconform & ShellCheck)<br>• **Online (Pha 3):** Khởi tạo phiên Lab, cập nhật `kubeconfig`, đo baseline (`20:11`), chạy Load Test (`ab`) kích hoạt HPA scale `2 → 4 → 5` (`20:31`) và scale down về `2` (`20:50`), chụp ảnh CloudWatch & Billing, tổng hợp log/ảnh & báo cáo Tuần 3 | `57030e5`, `c8a0bc3`, `04d0920`, `51618b7`, `078b32c` | **10.0h** |
+| **Nguyễn Duy Thanh** (`22110227`) | • Tạo cấu hình Dashboard `monitoring/cloudwatch-dashboard.json`<br>• Viết `scripts/03-setup-monitoring.sh` & `scripts/04-security-audit.sh`<br>• Nâng cấp `01-create-eks.sh` (IMDSv2) & `02-cleanup-eks.sh` (dọn CloudWatch); sửa lỗi ShellCheck<br>• **Online (Pha 1, Pha 2 & Pha 4):** Dựng cụm EKS, xử lý IMDSv2 HopLimit=2 cho `ebs-csi`, deploy ứng dụng & khôi phục `05-frontend.yaml`, cài Metrics Server/CloudWatch, apply HPA, chạy audit bảo mật và teardown sạch tài nguyên | `b6ea1b9`, `bae3163`, `7f172a4`, `407899c` | **10.0h** |
+
+- **Tổng thời gian Tuần 3:** **20.0 giờ** (`10.0h + 10.0h`)
+- **Kết quả kiểm thử:** `PASS 5/5` (`TC-05` → `TC-09`); GitHub Actions CI `2/2 Passed`; chi phí đồng bộ hiển thị trên Learner Lab: **`$0.40 / $100.00`**.
+
+---
+
+### 2. Các sự cố gặp phải trong Tuần 3 & Cách xử lý
+
+1. **ShellCheck báo lỗi `SC2148` và `SC1128` trên GitHub Actions CI:**
+   - *Nguyên nhân:* Hai file `03-setup-monitoring.sh` và `04-security-audit.sh` lần đầu bị commit khi chưa lưu nội dung (`0` byte), sau đó dòng shebang `#!/usr/bin/env bash` bị đẩy xuống dòng 2 do dư dòng trống đầu file.
+   - *Khắc phục:* Ghi đầy đủ nội dung chuẩn UTF-8/LF và đưa shebang lên đúng dòng 1 (`7f172a4`) → CI xanh `2/2 Passed`.
+2. **Khối `IMDSv2 HopLimit=2` trong `01-create-eks.sh` chạy trước khi Worker Nodes sẵn sàng:**
+   - *Nguyên nhân:* Lệnh truy vấn EC2 chạy sớm trước khi Node Group hoàn tất tạo máy ảo nên `HopLimit` vẫn giữ mặc định `1`, làm `ebs-csi-controller` bị `CrashLoopBackOff` (`1/6`), kéo theo `mongo-pvc` kẹt `Pending` và `api-service` crash.
+   - *Khắc phục:* Đợi Node Group `ACTIVE`, nâng `HttpPutResponseHopLimit=2` cho cả 2 worker node và `rollout restart` `ebs-csi-controller` cùng `api-service` → 5/5 Pod lên `1/1 Running`.
+3. **`frontend-service` báo `NotFound` dù đã `kubectl apply -f 05-frontend.yaml`:**
+   - *Nguyên nhân:* File `05-frontend.yaml` bị dán nhầm nội dung của `04-api-service.yaml` (cùng dung lượng `1921` byte nên vẫn vượt qua Kubeconform).
+   - *Khắc phục:* Khôi phục đúng manifest `Deployment/frontend` và `Service/frontend-service` (`LoadBalancer`), apply lại và đẩy commit sửa lỗi (`407899c`).
+4. **Pod `load-generator` lỗi `StartError` trên Windows Git Bash và đợt bắn tải đầu kết thúc quá nhanh:**
+   - *Nguyên nhân:* Git Bash (MSYS2) tự chuyển `/bin/sh` thành `C:/Program Files/Git/usr/bin/sh`; lệnh `ab` cố định số request hoàn tất quá nhanh trong mạng nội bộ EKS.
+   - *Khắc phục:* Thêm `MSYS_NO_PATHCONV=1`, dùng `sh -c` và bọc `ab` trong vòng lặp `while true` để duy trì tải ổn định đến khi chụp đủ bằng chứng HPA & CloudWatch.
