@@ -116,4 +116,4 @@ bash scripts/02-cleanup-eks.sh
 ## 5. Quản trị chi phí trên AWS Academy Learner Lab
 
 - Toàn bộ tài nguyên tính phí (EKS Control Plane, 2 × `t3.medium`, ELB, EBS, CloudWatch Dashboard/Alarm/Add-on) đều được teardown ngay sau mỗi phiên kiểm thử bằng `scripts/02-cleanup-eks.sh`.
-- **Chi phí đã đồng bộ trên Learner Lab (sau Tuần 3):** **`$0.40 / $100.00`** (còn dư `$99.60`, minh chứng tại `screenshots/week3/12-learner-lab-billing.png`).
+- **Chi phí đã đồng bộ trên Learner Lab (sau Tuần 3):** **`$0.40 / $50.00`** (còn dư `$49.60`, minh chứng tại `screenshots/week3/12-learner-lab-billing.png`).

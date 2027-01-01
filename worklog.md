@@ -60,7 +60,7 @@
 | **Nguyễn Duy Thanh** (`22110227`) | • Tạo cấu hình Dashboard `monitoring/cloudwatch-dashboard.json`<br>• Viết `scripts/03-setup-monitoring.sh` & `scripts/04-security-audit.sh`<br>• Nâng cấp `01-create-eks.sh` (IMDSv2) & `02-cleanup-eks.sh` (dọn CloudWatch); sửa lỗi ShellCheck<br>• Dựng cụm EKS, xử lý IMDSv2 HopLimit=2 cho `ebs-csi`, deploy ứng dụng & khôi phục `05-frontend.yaml`, cài Metrics Server/CloudWatch, chạy audit bảo mật, apply HPA| `b6ea1b9`, `bae3163`, `7f172a4`, `407899c` | **10.0h** |
 
 - **Tổng thời gian Tuần 3:** **20.0 giờ** (`10.0h + 10.0h`)
-- **Kết quả kiểm thử:** `PASS 5/5` (`TC-05` → `TC-09`); GitHub Actions CI `2/2 Passed`; chi phí đồng bộ hiển thị trên Learner Lab: **`$0.40 / $100.00`**.
+- **Kết quả kiểm thử:** `PASS 5/5` (`TC-05` → `TC-09`); GitHub Actions CI `2/2 Passed`; chi phí đồng bộ hiển thị trên Learner Lab: **`$0.40 / $50.00`**.
 
 ---
 

@@ -122,6 +122,6 @@ kubectl delete pod load-generator -n default --force --grace-period=0
 ## Phần 4: Quản trị Chi phí & Dọn dẹp Hạ tầng (1–2 phút — Thanh)
 
 - Trình bày quy trình teardown tự động bằng `scripts/02-cleanup-eks.sh` (xóa CloudWatch Alarm/Dashboard/Add-on → xóa ELB → xóa Namespace/PVC/EBS → xóa Node Group → xóa EKS Cluster) nhằm tránh rò rỉ chi phí trên Learner Lab.
-- Mở ảnh đối chiếu `screenshots/week3/12-learner-lab-billing.png` (`$0.40 / $100.00` đã đồng bộ sau Tuần 2–3).
+- Mở ảnh đối chiếu `screenshots/week3/12-learner-lab-billing.png` (`$0.40 / $50.00` đã đồng bộ sau Tuần 2–3).
 
 ---
